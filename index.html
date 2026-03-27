@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bếp Nhà — Công Thức Nấu Ăn</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="welcome">
+  <div class="welcome-deco">🍽️</div>
+  <h1 class="welcome-title">Bếp <em>Nhà Tụi Em </em></h1>
+  <p class="welcome-sub">Chọn loại món ăn bạn muốn nấu hôm nay</p>
+  <div class="welcome-divider"></div>
+  <p class="welcome-label">Bạn muốn nấu gì?</p>
+  <div class="category-btns">
+    <button class="cat-btn man" onclick="showList('man')">
+      <span class="cat-btn-icon">🥩</span>
+      <span class="cat-btn-label">Món Mặn</span>
+      <span class="cat-btn-count" id="man-count"></span>
+    </button>
+    <button class="cat-btn chay" onclick="showList('chay')">
+      <span class="cat-btn-icon">🥦</span>
+      <span class="cat-btn-label">Món Chay</span>
+      <span class="cat-btn-count" id="chay-count"></span>
+    </button>
+    
+    <button class="cat-btn hanquoc" onclick="showList('hanquoc')">
+      <span class="cat-btn-icon"><img src="https://flagcdn.com/w40/kr.png" width="40" style="vertical-align: middle;"></span>
+      <span class="cat-btn-label">Món Hàn</span>
+      <span class="cat-btn-count" id="hanquoc-count"></span>
+    </button>
+
+    <button class="cat-btn banh" onclick="showList('banh')">
+      <span class="cat-btn-icon">🍰</span>
+      <span class="cat-btn-label">Món Bánh</span>
+      <span class="cat-btn-count" id="banh-count"></span>
+    </button>
+    <button class="cat-btn nuoc" onclick="showList('nuoc')">
+      <span class="cat-btn-icon">🥤</span>
+      <span class="cat-btn-label">Thức Uống</span>
+      <span class="cat-btn-count" id="nuoc-count"></span>
+    </button>
+  </div>
+</div>
+
+<div id="list-screen" style="display: none;">
+  <div class="list-header">
+    <button class="back-btn" onclick="showWelcome()">←</button>
+    <div class="list-title">
+      <span id="list-cat-label"></span>
+      <span id="list-title-text"></span>
+    </div>
+  </div>
+  <div class="recipe-list" id="recipe-list-grid"></div>
+</div>
+
+<div id="detail-screen" style="display: none;">
+  <div class="detail-header">
+    <div class="detail-nav">
+      <button class="back-btn" onclick="backToList()">←</button>
+      <div class="detail-breadcrumb">
+        <span class="bc-link" onclick="showWelcome()">Trang chủ</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-link" id="breadcrumb-cat" onclick="backToList()"></span>
+        <span class="bc-sep">›</span>
+        <span id="breadcrumb-recipe"></span>
+      </div>
+    </div>
+    <div class="detail-title-row">
+      <h1 class="detail-title" id="detail-title"></h1>
+      <div class="detail-icon" id="detail-icon"></div>
+    </div>
+  </div>
+
+  <div class="detail-body" id="detail-body"></div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
